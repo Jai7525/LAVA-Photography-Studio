@@ -1,0 +1,111 @@
+.featured-story {
+  background-color: var(--panel);
+  padding-top: var(--space-xl);
+  overflow: hidden;
+}
+
+.featured-story__intro {
+  margin-bottom: var(--space-md);
+}
+
+.featured-story__title {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  margin-top: 0.75rem;
+  max-width: 24ch;
+}
+
+.featured-story__stage {
+  position: relative;
+  width: 100%;
+  min-height: 85svh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: var(--space-lg);
+}
+
+.featured-story__couple {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.featured-story__couple-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 19, 17, 0.75) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.featured-story__split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-inline: var(--gutter);
+}
+
+.featured-story__panel {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.featured-story__label {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  color: var(--bone);
+  background-color: rgba(20, 19, 17, 0.65);
+  padding: 0.35rem 0.75rem;
+  backdrop-filter: blur(6px);
+}
+
+.featured-story__caption {
+  padding-inline: var(--gutter);
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-style: italic;
+  color: var(--bone);
+}
+
+@media (min-width: 768px) {
+  .featured-story__stage {
+    height: 100vh;
+    min-height: 640px;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+
+  .featured-story__couple {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .featured-story__split {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    gap: 2px;
+    padding-inline: 0;
+  }
+
+  .featured-story__panel {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .featured-story__label {
+    left: 2.5rem;
+    bottom: 2.5rem;
+  }
+
+  .featured-story__caption {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 2.5rem;
+    z-index: 1;
+  }
+}

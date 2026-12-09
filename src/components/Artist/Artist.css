@@ -1,0 +1,55 @@
+.artist {
+  background-color: var(--charcoal);
+  padding-block: var(--space-xl);
+  overflow: hidden;
+}
+
+.artist__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.artist__portrait {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.artist__portrait-inner {
+  width: 100%;
+  height: 112%;
+  margin-top: -6%;
+  will-change: transform;
+}
+
+.artist__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 48ch;
+}
+
+.artist__heading {
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+}
+
+.artist__paragraph {
+  color: rgba(237, 232, 223, 0.82);
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  font-weight: 300;
+  line-height: 1.75;
+}
+
+.artist__signature {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .artist__grid {
+    grid-template-columns: 5fr 6fr;
+  }
+}

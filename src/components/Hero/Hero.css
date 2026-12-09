@@ -1,0 +1,121 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding-top: var(--nav-height);
+  padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
+  background-color: var(--charcoal);
+  overflow: hidden;
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  will-change: transform;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 19, 17, 0.84) 0%,
+    rgba(20, 19, 17, 0.36) 45%,
+    rgba(20, 19, 17, 0.18) 100%
+  );
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero__text-block {
+  max-width: 640px;
+}
+
+.hero__eyebrow {
+  color: var(--bronze);
+  margin-bottom: 1rem;
+}
+
+.hero__headline {
+  font-size: clamp(2.75rem, 6.4vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.hero__headline-line {
+  display: block;
+}
+
+.hero__description {
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-weight: 300;
+  color: rgba(237, 232, 223, 0.86);
+  max-width: 42ch;
+  margin-bottom: 2rem;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--bone);
+  transition: color 0.3s ease;
+}
+
+.hero__cta-line {
+  width: 40px;
+  height: 1px;
+  background-color: var(--bronze);
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__cta:hover {
+  color: var(--bronze);
+}
+
+.hero__cta:hover .hero__cta-line {
+  width: 66px;
+}
+
+.hero__scroll {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__scroll-bar {
+  width: 1px;
+  height: 48px;
+  background: linear-gradient(to bottom, var(--bronze), transparent);
+}
+
+@media (min-width: 768px) {
+  .hero__scroll {
+    display: flex;
+  }
+}

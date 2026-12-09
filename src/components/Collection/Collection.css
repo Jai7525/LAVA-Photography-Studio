@@ -1,0 +1,127 @@
+.collection {
+  background-color: var(--charcoal);
+  padding-block: var(--space-xl);
+}
+
+.collection__header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: var(--space-md);
+}
+
+.collection__title {
+  font-size: clamp(2.25rem, 4.5vw, 4rem);
+  margin-top: 0.5rem;
+}
+
+.collection__desc {
+  max-width: 42ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.collection__stage {
+  display: none;
+}
+
+.collection__mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.collection__mobile-frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.collection__mobile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.collection__item-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--bone);
+}
+
+.collection__item-caption {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+@media (min-width: 768px) {
+  .collection {
+    padding-block: 0;
+  }
+
+  .collection__pin {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: calc(var(--nav-height) + 1.5rem);
+    padding-bottom: clamp(3rem, 5vh, 4.5rem);
+  }
+
+  .collection__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .collection__stage {
+    display: block;
+  }
+
+  .collection__mobile {
+    display: none;
+  }
+
+  .collection__viewport {
+    position: relative;
+    width: 100%;
+    height: clamp(360px, 56vh, 580px);
+    overflow: hidden;
+    background-color: var(--panel);
+  }
+
+  .collection__slide {
+    position: absolute;
+    inset: 0;
+  }
+
+  .collection__meta {
+    display: grid;
+    grid-template-columns: auto 1fr 160px;
+    align-items: center;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .collection__number {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    color: var(--bronze);
+  }
+
+  .collection__progress {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(237, 232, 223, 0.15);
+    overflow: hidden;
+  }
+
+  .collection__progress-bar {
+    width: 100%;
+    height: 100%;
+    background-color: var(--bronze);
+    transform-origin: left;
+    transition: transform 0.15s linear;
+  }
+}
