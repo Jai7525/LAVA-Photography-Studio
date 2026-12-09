@@ -30,10 +30,10 @@ export default function Footer() {
           </nav>
 
           <div className="footer__placeholders">
-            <p className="eyebrow eyebrow--bronze">Studio Details (Editable)</p>
-            <p className="footer__meta">Instagram: @lava.studio.placeholder</p>
-            <p className="footer__meta">Email: studio@lava-placeholder.com</p>
-            <p className="footer__meta">Phone: +00 00000 00000</p>
+            <p className="eyebrow eyebrow--bronze">Studio Details</p>
+            <p className="footer__meta">Instagram: @lava.studio</p>
+            <p className="footer__meta">Email: studio@lava.com</p>
+            <p className="footer__meta">Phone: +91 8952336189</p>
           </div>
         </div>
 
