@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { gsap, ScrollTrigger, prefersReducedMotion } from './animations/gsapSetup';
 import FocusCursor from './components/common/FocusCursor';
-import ScrollProgress from './components/common/ScrollProgress';
 import CallSheetStrip from './components/common/CallSheetStrip';
 import DarkroomViewer from './components/common/DarkroomViewer';
 import Intro from './components/Intro/Intro';
@@ -73,7 +72,6 @@ export default function App() {
   return (
     <>
       <div className="film-grain" aria-hidden="true" />
-      <ScrollProgress />
       <FocusCursor />
       <DarkroomViewer item={viewerItem} onClose={() => setViewerItem(null)} />
       {showIntro && (
