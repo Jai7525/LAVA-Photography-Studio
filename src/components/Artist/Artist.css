@@ -53,3 +53,13 @@
     grid-template-columns: 5fr 6fr;
   }
 }
+
+@media (hover: hover) {
+  .artist__portrait img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .artist__portrait:hover img {
+    transform: scale(1.035);
+  }
+}
