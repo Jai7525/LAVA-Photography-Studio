@@ -30,9 +30,24 @@ export default function Intro({ onComplete }) {
 
   const captureAndFinish = useCallback(() => {
     if (completedRef.current) return;
+    let capturedFrame = null;
     const v = videoRef.current;
-    if (v) v.pause();
-    finishIntro(null);
+    if (v && v.videoWidth > 0 && v.videoHeight > 0) {
+      try {
+        v.pause();
+        const canvas = document.createElement('canvas');
+        canvas.width = v.videoWidth;
+        canvas.height = v.videoHeight;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
+          capturedFrame = canvas.toDataURL('image/jpeg', 0.85);
+        }
+      } catch {
+        // ignore canvas errors
+      }
+    }
+    finishIntro(capturedFrame);
   }, [finishIntro]);
 
   const handleTimeUpdate = useCallback(() => {
