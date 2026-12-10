@@ -30,24 +30,9 @@ export default function Intro({ onComplete }) {
 
   const captureAndFinish = useCallback(() => {
     if (completedRef.current) return;
-    let capturedFrame = null;
     const v = videoRef.current;
-    if (v && v.videoWidth > 0 && v.videoHeight > 0) {
-      try {
-        v.pause();
-        const canvas = document.createElement('canvas');
-        canvas.width = v.videoWidth;
-        canvas.height = v.videoHeight;
-        const ctx = canvas.getContext('2d');
-        if (ctx) {
-          ctx.drawImage(v, 0, 0, canvas.width, canvas.height);
-          capturedFrame = canvas.toDataURL('image/webp', 0.92);
-        }
-      } catch {
-        // ignore canvas errors
-      }
-    }
-    finishIntro(capturedFrame);
+    if (v) v.pause();
+    finishIntro(null);
   }, [finishIntro]);
 
   const handleTimeUpdate = useCallback(() => {
@@ -137,6 +122,8 @@ export default function Intro({ onComplete }) {
             playsInline
             autoPlay
             preload="auto"
+            disablePictureInPicture
+            disableRemotePlayback
             onLoadedData={() => {
               const v = videoRef.current;
               if (v && v.paused) {
