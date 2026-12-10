@@ -19,15 +19,7 @@ export default function App() {
   const lenisRef = useRef(null);
   const [heroBg, setHeroBg] = useState(null);
   const [viewerItem, setViewerItem] = useState(null);
-  const [showIntro, setShowIntro] = useState(() => {
-    try {
-      const forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
-      if (forceIntro) return true;
-      return !sessionStorage.getItem('lava_intro_seen');
-    } catch {
-      return true;
-    }
-  });
+  const [showIntro, setShowIntro] = useState(true);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;

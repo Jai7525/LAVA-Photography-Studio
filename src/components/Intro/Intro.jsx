@@ -20,11 +20,6 @@ export default function Intro({ onComplete }) {
   const finishIntro = useCallback((capturedFrame = null) => {
     if (completedRef.current) return;
     completedRef.current = true;
-    try {
-      sessionStorage.setItem('lava_intro_seen', '1');
-    } catch {
-      // ignore storage errors
-    }
     onCompleteRef.current?.(capturedFrame);
   }, []);
 
