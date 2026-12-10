@@ -4,11 +4,11 @@
 export const IMAGES = {
   brand: {
     logo: '/assets/Lava_Logo.png',
-    desktopStill: '/assets/intro-desktop-still.webp',
-    mobileStill: '/assets/intro-mobile-still.webp',
+    desktopStill: '/assets/Couple Full-Width.webp',
+    mobileStill: '/assets/HER MOMENT.webp',
   },
   hero: {
-    src: '/assets/hero-desktop.webp',
+    src: '/assets/Couple Full-Width.webp',
     alt: 'LAVA Photography Studio editorial wedding opening spread',
     objectPosition: 'center 35%',
   },
