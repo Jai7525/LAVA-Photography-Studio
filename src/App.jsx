@@ -12,7 +12,6 @@ import Manifesto from './components/Manifesto/Manifesto';
 import EditorialGallery from './components/EditorialGallery/EditorialGallery';
 import FeaturedStory from './components/FeaturedStory/FeaturedStory';
 import Collection from './components/Collection/Collection';
-import BehindLens from './components/BehindLens/BehindLens';
 import Artist from './components/Artist/Artist';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
@@ -93,7 +92,6 @@ export default function App() {
         <EditorialGallery onPreview={setViewerItem} />
         <FeaturedStory />
         <Collection onPreview={setViewerItem} />
-        <BehindLens />
         <Artist />
         <Contact />
       </main>
